@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fullscreen Image</title>
+    <style>
+      /* Make the page occupy the full viewport without scrollbars */
+      html, body {
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #000; /* fallback while the image loads */
+      }
+
+      .fullscreen {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100dvh;
+      }
+
+      .fullscreen img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+        user-select: none;
+        -webkit-user-drag: none;
+      }
+
+      /* Ensure button is visible above everything */
+      #view-fullscreen {
+        position: relative;
+        z-index: 9999;
+      }
+    </style>
+  </head>
+  <body>
+
+<!-- Fullscreen trigger button -->
+<div style="position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); z-index:10000; text-align:center;">
+  <button id="view-fullscreen" style="padding:12px 20px; font-size:16px; cursor:pointer;">click me</button>
+</div>
+
+    <!-- Place image.jpg in the same folder as this file -->
+    <div class="fullscreen" id="image-container" style="display:none;" aria-hidden="true">
+      <img src="./image.jpg" alt="" />
+    </div>
+      <script>
+      // Request fullscreen on load
+      window.addEventListener('load', () => {
+        const elem = document.documentElement;
+        if (elem.requestFullscreen) {
+          elem.requestFullscreen().catch(() => {});
+        }
+      });
+    </script>
+      <script>
+      (function () {
+        var btn = document.getElementById("view-fullscreen");
+        var imgContainer = document.getElementById("image-container");
+
+        function showImageAndHideButton() {
+          imgContainer.style.display = "block";
+          btn.style.display = "none";
+        }
+
+        if (btn) {
+          btn.addEventListener("click", function () {
+            var docElm = document.documentElement;
+            var fs = docElm.requestFullscreen || docElm.mozRequestFullScreen || docElm.webkitRequestFullScreen;
+            if (fs) {
+              fs.call(docElm).finally(showImageAndHideButton);
+            } else {
+              showImageAndHideButton();
+            }
+          });
+        }
+      })();
+    </script>
+    <!-- Hidden looping audio -->
+  <audio id="alarm-audio" src="https://www.myinstants.com/media/sounds/feueralarm-schule-laut.mp3" loop></audio>
+
+  <script>
+    // Play audio on fullscreen button click
+    (function () {
+      var audio = document.getElementById("alarm-audio");
+      var btn = document.getElementById("view-fullscreen");
+
+      if (btn) {
+        btn.addEventListener("click", function () {
+          // Attempt playback on user gesture
+          audio.play().catch(() => {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
